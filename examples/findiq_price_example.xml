@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE findiq_catalog SYSTEM "findiq.dtd">
+<!--
+  ============================================================
+  Find-iQ Price Feed — structure reference
+  ============================================================
+
+  CATEGORY FIELDS:
+    id            — [required] unique category identifier
+    parentId      — [optional] parent category id (0 or absent = root)
+    (tag text)    — [required] category name
+    url           — [required] link to the category page
+
+  OFFER (PRODUCT) FIELDS:
+    id              — [required] external product identifier (product_id_ext)
+    name            — [required] product name
+    description     — [required] full product description (indexed)
+    url             — [required] link to the product page
+    categoryId      — [required] category id (must match one in <categories>)
+    price           — [required] main retail price
+    quantity        — [required] stock quantity
+    picture         — [required] product image URL (one per product)
+    sale_price      — [optional] promotional price (discount)
+    specialprice    — [optional] special price (wholesale / second tier)
+    currencyId      — [optional] currency (UAH, USD, EUR, ...)
+    available       — [optional] availability: true / false
+    vendor          — [optional] manufacturer / brand name
+    vendorCode      — [optional] manufacturer SKU
+    model           — [optional] model name
+    sku             — [optional] shop SKU
+    ean             — [optional] European barcode
+    upc             — [optional] American barcode
+    jan             — [optional] Japanese barcode
+    isbn            — [optional] book ISBN
+    stock_status_id — [optional] stock status identifier
+    status          — [optional] product status: 1 = active, 0 = disabled
+    rating          — [optional] average rating (0-5)
+    param           — [optional] attribute (name = name, group = group)
+
+  ============================================================
+-->
+<findiq_catalog date="2026-04-16 12:00">
+<shop>
+
+    <name>Demo Shop</name>
+    <url>https://shop.com</url>
+
+    <currencies>
+        <currency id="UAH" rate="1"/>
+    </currencies>
+
+    <categories>
+        <category id="10">Electronics</category>
+        <category id="42" parentId="10">Smartphones</category>
+        <category id="55" parentId="10">Laptops</category>
+        <category id="60">Plumbing</category>
+        <category id="61" parentId="60">Mixers</category>
+        <category id="62" parentId="60">Washbasins</category>
+    </categories>
+
+    <offers>
+
+        <!-- ==============================================
+             Product 1 — every possible field populated
+             ============================================== -->
+        <offer id="12345" available="true">
+            <name>Samsung Galaxy S24 Ultra 256GB Titanium Black</name>
+            <description>Flagship Samsung Galaxy S24 Ultra smartphone with a 6.8-inch Dynamic AMOLED 2X display at QHD+ resolution and 120 Hz refresh rate. Powered by the Qualcomm Snapdragon 8 Gen 3 processor with 12 GB of RAM. The 200 MP camera with optical stabilisation delivers excellent photos even in low light. The built-in S Pen lets you take notes and sketch directly on the screen. Titanium body with IP68 water and dust protection, 5000 mAh battery with 45 W fast charging support.</description>
+            <url>https://shop.com/samsung-galaxy-s24-ultra-256gb</url>
+
+            <categoryId>42</categoryId>
+            <price>49999.00</price>
+            <sale_price>44999.00</sale_price>
+            <specialprice>42999.00</specialprice>
+            <currencyId>UAH</currencyId>
+
+            <picture>https://shop.com/image/catalog/samsung/s24ultra-main.jpg</picture>
+
+            <vendor>Samsung</vendor>
+            <vendorCode>SM-S928B-256</vendorCode>
+            <model>Galaxy S24 Ultra</model>
+            <sku>SM-S928B-256</sku>
+            <ean>8806095360812</ean>
+            <upc>887276789019</upc>
+            <jan>4942503291237</jan>
+            <isbn/>
+
+            <quantity>25</quantity>
+            <stock_status_id>7</stock_status_id>
+            <status>1</status>
+            <rating>4.7</rating>
+
+            <param name="Screen size" group="Display">6.8 inches</param>
+            <param name="Resolution" group="Display">3120x1440 (QHD+)</param>
+            <param name="Chipset" group="Processor">Qualcomm Snapdragon 8 Gen 3</param>
+            <param name="RAM" group="Memory">12 GB</param>
+            <param name="Storage" group="Memory">256 GB</param>
+            <param name="Main camera" group="Camera">200 MP + 50 MP + 12 MP + 10 MP</param>
+            <param name="Capacity" group="Battery">5000 mAh</param>
+            <param name="Colour" group="General">Titanium Black</param>
+            <param name="Protection" group="General">IP68</param>
+        </offer>
+
+        <!-- ==============================================
+             Product 2 — minimal field set
+             ============================================== -->
+        <offer id="67890" available="true">
+            <name>USB-C to USB-C cable 1 m white</name>
+            <description>Quality USB Type-C to Type-C cable, one metre long in white. Supports fast charging up to 60 W and USB 2.0 data transfer. The thermoplastic elastomer jacket is durable and flexible; reinforced connectors survive more than 10000 connect cycles.</description>
+            <url>https://shop.com/usb-c-cable-1m</url>
+            <categoryId>10</categoryId>
+            <price>299.00</price>
+            <currencyId>UAH</currencyId>
+            <picture>https://shop.com/image/catalog/cables/usbc-white.jpg</picture>
+            <quantity>142</quantity>
+            <status>1</status>
+        </offer>
+
+        <!-- ==============================================
+             Product 3 — plumbing, with vendor and promo
+             ============================================== -->
+        <offer id="VBI-011700" available="true">
+            <name>VBI ANDRIA WHITE countertop washbasin</name>
+            <description>VBI ANDRIA WHITE countertop washbasin made of high-quality ceramic with a smooth glossy surface that is easy to clean and does not absorb dirt. The oval shape with low walls gives the product an elegant look and fits modern bathrooms. Dimensions 61x42.5x12.5 cm suit most countertops and vanities. The universal design without a tap hole lets you pair any wall-mounted or built-in tap separately. 2-year manufacturer warranty.</description>
+            <url>https://shop.com/washbasin-vbi-andria-white</url>
+
+            <categoryId>62</categoryId>
+            <price>4056.00</price>
+            <sale_price>3650.00</sale_price>
+            <specialprice>3200.00</specialprice>
+            <currencyId>UAH</currencyId>
+
+            <picture>https://ftp.example.com/vbi-andria-main.jpg</picture>
+
+            <vendor>VBI</vendor>
+            <vendorCode>VBI-011700</vendorCode>
+            <model>ANDRIA WHITE</model>
+            <sku>VBI-011700</sku>
+            <ean>4820256770112</ean>
+
+            <quantity>86</quantity>
+            <stock_status_id>6</stock_status_id>
+            <status>1</status>
+            <rating>4.2</rating>
+
+            <param name="Colour" group="General">white</param>
+            <param name="Installation" group="General">countertop</param>
+            <param name="Shape" group="Dimensions">oval</param>
+            <param name="Material" group="General">ceramic</param>
+            <param name="Width" group="Dimensions">61 cm</param>
+            <param name="Length" group="Dimensions">42.5 cm</param>
+            <param name="Height" group="Dimensions">12.5 cm</param>
+            <param name="Warranty" group="General">2 years</param>
+        </offer>
+
+        <!-- ==============================================
+             Product 4 — Apple laptop
+             ============================================== -->
+        <offer id="11111" available="true">
+            <name>Apple MacBook Pro 14 M3 Pro 18/512GB Space Black</name>
+            <description>Professional Apple MacBook Pro 14 powered by the M3 Pro chip with an 11-core CPU and 14-core GPU, delivering extraordinary performance for video editing, 3D modelling and development. Liquid Retina XDR display at 14.2 inches with ProMotion up to 120 Hz and 1600 nits peak brightness for HDR. 18 GB of unified memory and a fast 512 GB SSD. Battery life up to 17 hours, charging via MagSafe 3 or USB-C. Recycled-aluminium body in Space Black, weighing only 1.61 kg.</description>
+            <url>https://shop.com/apple-macbook-pro-14-m3</url>
+
+            <categoryId>55</categoryId>
+            <price>74999.00</price>
+            <sale_price>69999.00</sale_price>
+            <currencyId>UAH</currencyId>
+
+            <picture>https://shop.com/image/catalog/apple/mbp14-m3-main.jpg</picture>
+
+            <vendor>Apple</vendor>
+            <vendorCode>LP-MBP-M3-14</vendorCode>
+            <model>MacBook Pro 14 M3</model>
+            <sku>LP-MBP-M3-14</sku>
+
+            <quantity>3</quantity>
+            <stock_status_id>6</stock_status_id>
+            <status>1</status>
+            <rating>4.9</rating>
+
+            <param name="Chipset" group="Processor">Apple M3 Pro (11-core CPU, 14-core GPU)</param>
+            <param name="Display" group="Screen">14.2 inch Liquid Retina XDR</param>
+            <param name="Resolution" group="Screen">3024x1964</param>
+            <param name="RAM" group="Memory">18 GB</param>
+            <param name="SSD" group="Memory">512 GB</param>
+            <param name="Battery life" group="Autonomy">up to 17 hours</param>
+            <param name="Weight" group="Body">1.61 kg</param>
+            <param name="Colour" group="Body">Space Black</param>
+        </offer>
+
+    </offers>
+
+</shop>
+</findiq_catalog>
